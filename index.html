@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grupo Exclusivo OlavoCast</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* --- Configurações Gerais --- */
+        body {
+            font-family: 'Inter', sans-serif; /* Fonte para o corpo do texto */
+            line-height: 1.6;
+            background-color: #0d0d0d; /* Fundo bem escuro */
+            color: #e0e0e0; /* Texto claro */
+            margin: 0;
+            padding: 0;
+        }
+
+        /* --- Container Principal --- */
+        .container {
+            max-width: 800px;
+            margin: 0 auto; /* Centraliza e remove margem superior/inferior para ocupar toda a altura */
+            padding: 40px 25px; /* Mais padding para espaçamento */
+        }
+
+        /* --- Títulos --- */
+        h1, h2 {
+            font-family: 'Playfair Display', serif; /* Fonte serifada para títulos */
+            color: #f7d14d; /* Cor dourada clara para destaque */
+            text-align: center;
+            margin-bottom: 25px;
+            line-height: 1.2;
+        }
+
+        h1 {
+            font-size: 3em; /* Título principal maior */
+            margin-top: 40px;
+        }
+
+        h2 {
+            font-size: 2.2em; /* Subtítulos */
+            margin-top: 60px; /* Mais espaço antes dos subtítulos */
+            margin-bottom: 25px;
+            color: #f7d14d; /* Cor dourada clara para os subtítulos */
+        }
+        
+        /* --- Texto --- */
+        p {
+            font-size: 1.15em; /* Texto um pouco maior */
+            margin-bottom: 20px;
+            text-align: center; /* Centraliza o texto para melhor leitura */
+            max-width: 700px; /* Limita largura do texto para legibilidade */
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* --- Lista (se fosse usar, adaptaria o estilo) --- */
+        ul {
+            list-style: none; /* Remove bullet points padrão */
+            padding-left: 0;
+            text-align: center; /* Centraliza itens da lista */
+            margin-bottom: 30px;
+        }
+
+        li {
+            font-size: 1.1em;
+            margin-bottom: 15px;
+            position: relative;
+            padding-left: 30px; /* Espaço para o ícone */
+            display: inline-block; /* Para alinhar na linha se houver mais de um */
+            margin: 10px 20px;
+            text-align: left;
+        }
+
+        li::before {
+            content: '✅'; /* Ícone de check */
+            position: absolute;
+            left: 0;
+            color: #f7d14d; /* Cor do ícone */
+        }
+
+        /* --- Bloco de Preço --- */
+        .price-box {
+            background-color: #1a1a1a; /* Fundo mais escuro para a caixa de preço */
+            border: 1px solid #f7d14d; /* Borda dourada */
+            border-radius: 8px;
+            padding: 30px;
+            text-align: center;
+            margin: 50px auto; /* Mais espaçamento e centraliza */
+            max-width: 400px; /* Largura controlada */
+        }
+
+        .price-box .price {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.5em; /* Preço maior */
+            font-weight: 700;
+            color: #f7d14d; /* Cor dourada */
+            margin-bottom: 10px;
+        }
+
+        .price-box .term {
+            font-size: 1.2em;
+            font-weight: 400;
+            color: #e0e0e0; /* Texto claro */
+            text-transform: uppercase;
+        }
+
+        /* --- Botão (Call to Action) --- */
+        .cta-button {
+            display: block;
+            width: fit-content; /* Largura adaptável ao texto */
+            margin: 40px auto 30px auto; /* Centraliza e adiciona margens */
+            background-color: #f7d14d; /* Dourado */
+            color: #1a1a1a; /* Texto escuro no botão dourado */
+            font-size: 1.5em; /* Botão maior */
+            font-weight: 700;
+            text-align: center;
+            text-decoration: none;
+            padding: 18px 35px;
+            border-radius: 8px;
+            transition: background-color 0.3s ease, color 0.3s ease;
+            box-shadow: 0 4px 15px rgba(247, 209, 77, 0.4); /* Sombra para destaque */
+        }
+
+        .cta-button:hover {
+            background-color: #e6c03f; /* Dourado um pouco mais escuro no hover */
+            color: #000;
+        }
+        
+        /* --- Aviso/Rodapé --- */
+        .warning {
+            font-size: 1em;
+            font-style: italic;
+            color: #888; /* Cinza mais suave */
+            text-align: center;
+            margin-top: 30px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        strong {
+             color: #f7d14d; /* Dourado para negritos */
+        }
+
+        /* --- Seção de Cards (para O Acervo Completo) --- */
+        .cards-section {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); /* 2 ou mais colunas dependendo do espaço */
+            gap: 25px; /* Espaço entre os cards */
+            margin-top: 50px;
+            margin-bottom: 50px;
+        }
+
+        .card {
+            background-color: #1a1a1a; /* Fundo do card */
+            padding: 30px;
+            border-radius: 8px;
+            text-align: center;
+            border: 1px solid #333; /* Borda sutil */
+            transition: border-color 0.3s ease;
+        }
+
+        .card:hover {
+            border-color: #f7d14d; /* Borda dourada no hover */
+        }
+
+        .card-icon {
+            font-size: 2.5em; /* Tamanho do ícone */
+            color: #f7d14d; /* Cor dourada do ícone */
+            margin-bottom: 15px;
+        }
+
+        .card h3 {
+            font-family: 'Inter', sans-serif;
+            font-size: 1.4em;
+            color: #f7d14d; /* Dourado para o título do card */
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+
+        .card p {
+            font-size: 1em;
+            color: #b0b0b0; /* Texto mais claro dentro do card */
+            text-align: center;
+            margin: 0; /* Remove margens padrão do p */
+        }
+
+        /* --- Olavo de Carvalho (seção específica) --- */
+        .profile-section {
+            display: flex;
+            flex-direction: column; /* Em coluna no mobile */
+            align-items: center;
+            text-align: center;
+            margin-top: 60px;
+            margin-bottom: 60px;
+        }
+
+        .profile-section img {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%; /* Imagem redonda */
+            object-fit: cover;
+            border: 3px solid #f7d14d; /* Borda dourada na imagem */
+            margin-bottom: 20px;
+        }
+
+        .profile-section h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8em;
+            color: #f7d14d;
+            margin-bottom: 15px;
+        }
+
+        .profile-section p {
+            font-size: 1.1em;
+            color: #e0e0e0;
+            max-width: 650px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Media Queries para responsividade */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.2em;
+            }
+            h2 {
+                font-size: 1.8em;
+            }
+            p {
+                font-size: 1em;
+            }
+            .cta-button {
+                font-size: 1.2em;
+                padding: 15px 25px;
+            }
+            .price-box .price {
+                font-size: 3em;
+            }
+        }
+        @media (max-width: 480px) {
+            h1 {
+                font-size: 1.8em;
+            }
+            h2 {
+                font-size: 1.5em;
+            }
+            .container {
+                padding: 20px 15px;
+            }
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="container">
+
+<img src="analfabetismo.png" 
+     alt="Banner OlavoCast" 
+     style="width: 100%; height: auto; display: block; border-radius: 8px; margin-bottom: 30px;">
+        
+        <h1>Você está sendo enganado.</h1>
+
+        <p>A educação formal falhou. O "conteúdo grátis" só te distrai.</p>
+        
+        <p>Enquanto você rola o feed, seu cérebro está sendo treinado para a mediocridade. Você lê um parágrafo e não entende. Assiste a uma aula e esquece no dia seguinte.</p>
+        
+        <p>Isso não é culpa sua. É o sintoma do <strong>analfabetismo funcional</strong>, e ele foi projetado para te manter exatamente onde você está: paralisado.</p>
+        
+        <p>A OlavoCast nasceu para quebrar isso.</p>
+
+        <h2>O Grupo de Membros não é para todos.</h2>
+
+<img src="genio.png" 
+             alt="Comunidade OlavoCast" 
+             style="width: 100%; max-width: 500px; height: auto; display: block; margin: 30px auto; border-radius: 8px; box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);">
+
+        <p>Sejamos honestos: dos 80 mil seguidores, uma minoria está realmente disposta a pagar o preço da autoeducação.</p>
+        
+        <p>Este grupo é para essa minoria. É uma fortaleza intelectual para quem decidiu parar de ser massa de manobra.</p>
+
+        <p>Ao entrar, você ganha <strong>acesso vitalício</strong> a:</p>
+
+        <div class="cards-section">
+            <div class="card">
+                <div class="card-icon">📚</div> <h3>O Arsenal (O Drive OlavoCast)</h3>
+                <p>Cursos de literatura de <strong>José Monir Nasser</strong> e <strong>Bruno Tolentino</strong>, curso de <strong>Latim</strong>, e uma biblioteca digital curada (Filosofia, Psicologia, História), filmes e documentários.</p>
+            </div>
+            <div class="card">
+                <div class="card-icon">💬</div> <h3>A Comunidade (Sem "lacradores")</h3>
+                <p>Acesso direto a mim e aos quase 100 membros nos grupos fechados de <strong>WhatsApp</strong> e <strong>Instagram</strong>. Chega de solidão intelectual.</p>
+            </div>
+        </div>
+
+        <div class="profile-section">
+            <img src="olavo.png" alt="Foto de Gottfried Wilhelm Leibniz">
+            <h3>Nossa Inspiração: Olavo de Carvalho</h3>
+            <p>O OlavoCast é uma homenagem ao professor e filósofo Olavo de Carvalho. Nossa principal busca é pela autoeducação e o livramento das correntes do analfabetismo funcional, seguindo a tradição da alta cultura e do pensamento independente.</p>
+        </div>
+
+
+        <h2>O Preço da sua Liberdade Intelectual</h2>
+
+        <p>Quanto vale sair da caverna? Menos do que um lanche medíocre.</p>
+
+        <div class="price-box">
+            <div class="term">Pagamento Único. Acesso Vitalício.</div>
+            <div class="price">R$ 30,00</div>
+            <div class="term">Sem mensalidades, sem pegadinhas.</div>
+        </div>
+
+        <h2>A Decisão é Sua</h2>
+        
+        <p>Você pode fechar esta página e voltar para o feed, ou pode fazer um investimento único e ter acesso imediato ao arsenal que vai fundamentar sua inteligência.</p>
+
+        <a href="https://hotm.io/OlavoCast" class="cta-button">
+            QUERO ME JUNTAR AOS MEMBROS
+        </a>
+
+        <p class="warning">
+            *Aviso: Este não é um grupo de "dicas". É um ambiente de estudo sério. Se você procura resultados fáceis, por favor, não entre.*
+        </p>
+
+    </div>
+
+</body>
+</html>
